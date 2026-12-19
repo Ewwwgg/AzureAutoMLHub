@@ -1,0 +1,76 @@
+{
+  "source_sha256": "0fed2a99db77ec533a62dc66894d3ec6df3b58b6a8f3cf4a6b47e4086b7f97dc",
+  "source_rows": 150,
+  "unique_rows": 149,
+  "seed": 42,
+  "train_rows": 119,
+  "test_rows": 30,
+  "features_cm": [
+    "sepal_length",
+    "sepal_width",
+    "petal_length",
+    "petal_width"
+  ],
+  "labels": [
+    "setosa",
+    "versicolor",
+    "virginica"
+  ],
+  "train_cv": {
+    "Logistic regression": {
+      "folds": [
+        0.9583333333333334,
+        1.0,
+        1.0,
+        1.0,
+        0.8695652173913043
+      ],
+      "mean_accuracy": 0.9655797101449275,
+      "std_accuracy": 0.05064693842030886
+    },
+    "K-nearest neighbors": {
+      "folds": [
+        1.0,
+        0.9583333333333334,
+        0.9583333333333334,
+        1.0,
+        0.8695652173913043
+      ],
+      "mean_accuracy": 0.9572463768115943,
+      "std_accuracy": 0.047636316519476966
+    },
+    "Random forest": {
+      "folds": [
+        0.9583333333333334,
+        0.9166666666666666,
+        1.0,
+        1.0,
+        0.8260869565217391
+      ],
+      "mean_accuracy": 0.9402173913043479,
+      "std_accuracy": 0.06489453094851626
+    }
+  },
+  "selected": "Logistic regression",
+  "test_accuracy": 0.9333333333333333,
+  "test_macro_f1": 0.9333333333333332,
+  "test_confusion_matrix": [
+    [
+      10,
+      0,
+      0
+    ],
+    [
+      0,
+      9,
+      1
+    ],
+    [
+      0,
+      1,
+      9
+    ]
+  ],
+  "model_sha256": "dc45dc78edebfac130bbb3c53397affd8c24e423b0650caa7404ade51b49759b",
+  "scikit_learn_version": "1.8.0"
+}

@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+__pycache__/
+.venv/
+.env
+.env.*
+*.user
+training/**/raw/
+*.part

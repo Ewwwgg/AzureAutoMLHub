@@ -1,0 +1,22 @@
+type: automl
+task: classification
+experiment_name: iris-comparison
+primary_metric: accuracy
+target_column_name: species
+compute: azureml:iris-cpu
+training_data:
+  path: azureml:iris-train:1
+  type: mltable
+test_data:
+  path: azureml:iris-test:1
+  type: mltable
+n_cross_validations: 5
+limits:
+  timeout_minutes: 30
+  max_trials: 8
+  max_concurrent_trials: 1
+  enable_early_termination: false
+training:
+  allowed_training_algorithms: [logistic_regression, random_forest, gradient_boosting]
+  enable_stack_ensemble: false
+  enable_vote_ensemble: false

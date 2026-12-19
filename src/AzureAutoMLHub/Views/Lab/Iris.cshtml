@@ -1,0 +1,22 @@
+@model IrisInput
+@{ ViewData["Title"] = "Класифікація ірисів"; }
+<section class="hero compact">
+ <p class="eyebrow">01 / ТАБЛИЧНІ ДАНІ</p><h1>Класифікація <em>ірисів</em></h1>
+ <p class="lead">Введіть чотири виміри квітки. Початкові значення демонструють типовий приклад.</p>
+ <span class="pill">@ViewData["Mode"]</span>
+</section>
+<div class="lab">
+ <form class="card" asp-action="Iris" method="post">
+  <h2>Параметри квітки</h2>
+  <div asp-validation-summary="All" class="errors" role="alert"></div>
+  <div class="fields">
+   <label asp-for="SepalLength"></label><input asp-for="SepalLength" type="text" inputmode="decimal" required>
+   <label asp-for="SepalWidth"></label><input asp-for="SepalWidth" type="text" inputmode="decimal" required>
+   <label asp-for="PetalLength"></label><input asp-for="PetalLength" type="text" inputmode="decimal" required>
+   <label asp-for="PetalWidth"></label><input asp-for="PetalWidth" type="text" inputmode="decimal" required>
+  </div>
+  <p class="hint">Одиниці: см. Дробова частина через кому.</p>
+  <button class="btn" type="submit">Визначити вид →</button>
+ </form>
+ <partial name="_Result" model="Model.Prediction"/>
+</div>

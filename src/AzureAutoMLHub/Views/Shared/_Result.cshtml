@@ -1,0 +1,14 @@
+@model ModelPrediction
+<aside class="card result" aria-live="polite">
+  <p class="eyebrow">ВІДПОВІДЬ МОДЕЛІ</p>
+  @if (Model is not null)
+  {
+    <p class="prediction" id="prediction-label">@Model.DisplayLabel</p>
+    @if (Model.Confidence is double c)
+    { <p class="hint">Оцінка впевненості: @c.ToString("P1")</p> }
+    @if (ViewData["Preview"] is string preview)
+    { <img class="preview" src="@preview" alt="Завантажений зразок рукописної цифри"> }
+  }
+  else
+  { <p class="hint">Результат з’явиться тут після запиту.</p> }
+</aside>

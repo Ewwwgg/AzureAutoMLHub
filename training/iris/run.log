@@ -1,0 +1,17 @@
+AzureAutoMLHub | Iris classification | LOCAL training
+scikit-learn 1.8.0 | random seed 42
+UCI Iris: 150 source rows, 149 after removing exact duplicates
+Stratified split: 119 training, 30 held-out test
+Comparing candidates: stratified 5-fold CV on train only
+  Logistic regression   | CV accuracy 96.56% | std 5.06%
+  K-nearest neighbors   | CV accuracy 95.72% | std 4.76%
+  Random forest         | CV accuracy 94.02% | std 6.49%
+Selected by mean training CV accuracy: Logistic regression
+Held-out test | accuracy 93.33% | macro F1 0.9333
+Confusion matrix (rows=true, columns=predicted):
+  label        setosa  versicolor  virginica
+  setosa           10           0          0
+  versicolor        0           9          1
+  virginica         0           1          9
+Saved models/iris.joblib (1074 bytes)
+SHA-256 dc45dc78edebfac130bbb3c53397affd8c24e423b0650caa7404ade51b49759b
