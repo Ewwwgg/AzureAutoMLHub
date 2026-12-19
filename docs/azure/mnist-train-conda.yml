@@ -1,0 +1,9 @@
+name: azureautomlhub-mnist-training
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - numpy==2.3.5
+      - scikit-learn==1.8.0

@@ -1,0 +1,18 @@
+@model ModelPrediction
+@{ ViewData["Title"] = "Розпізнавання цифр"; }
+<section class="hero compact">
+ <p class="eyebrow">02 / КОМП’ЮТЕРНИЙ ЗІР</p><h1>Рукописні <em>цифри</em></h1>
+ <p class="lead">Завантажте контрастне зображення однієї цифри, написаної від руки.</p>
+ <span class="pill">@ViewData["Mode"]</span>
+</section>
+<div class="lab">
+ <form class="card" asp-action="Digits" method="post" enctype="multipart/form-data">
+  <h2>Зображення цифри</h2>
+  <div asp-validation-summary="All" class="errors" role="alert"></div>
+  <label class="upload" for="image">PNG або JPEG до 1 МіБ
+  <input type="file" name="image" id="image" accept="image/png,image/jpeg" required></label>
+  <p class="hint">Цифра має добре відрізнятися від однорідного фону. Уникайте зайвих ліній.</p>
+  <button class="btn" type="submit">Розпізнати цифру →</button>
+ </form>
+ <partial name="_Result" model="Model"/>
+</div>

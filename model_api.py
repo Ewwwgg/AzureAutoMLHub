@@ -1,4 +1,6 @@
 """Local demo HTTP inference gateway. Bound to loopback, not a production server."""
+import base64
+import binascii
 import json
 import logging
 import os
@@ -17,6 +19,18 @@ def iris(data):
             any(type(x) not in (int, float) or not 0.1 <= x <= 20 for x in values)):
         raise ValueError("Expected four measurements in cm, each between 0.1 and 20.")
     return predict(values)
+
+
+def digit(data):
+    from training.mnist.predict import predict
+
+    val = data.get("imageBase64")
+    if not isinstance(val, str) or not val or len(val) > MAX_BODY:
+        raise ValueError("Expected imageBase64 with PNG or JPEG bytes.")
+    image = base64.b64decode(val, validate=True)
+    if not 8 <= len(image) <= MAX_IMAGE or not image.startswith((b"\x89PNG\r\n\x1a\n", b"\xff\xd8\xff")):
+        raise ValueError("Expected PNG or JPEG, at most 1 MiB.")
+    return predict(image)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -45,7 +59,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         try:
-            handler = {"/predict/iris": iris}.get(self.path)
+            handler = {"/predict/iris": iris, "/predict/digit": digit}.get(self.path)
             if handler is None:
                 self.reply(404, {"error": "Unknown endpoint"})
                 return
@@ -60,7 +74,7 @@ class Handler(BaseHTTPRequestHandler):
             if not isinstance(data, dict):
                 raise ValueError("Expected an object")
             self.reply(200, handler(data))
-        except (ValueError, RecursionError, UnicodeError):
+        except (ValueError, binascii.Error, RecursionError, UnicodeError):
             self.reply(400, {"error": "Invalid parameters or unreadable image"})
         except (BrokenPipeError, ConnectionResetError, timeout):
             return

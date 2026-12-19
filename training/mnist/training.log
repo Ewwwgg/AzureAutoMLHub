@@ -1,0 +1,40 @@
+MNIST | split seed 42 | train 54,000 / validation 6,000 / official test 10,000
+Input preparation: official 28×28 grayscale images → flatten → float32 [0, 1]
+Epoch 01/25 | training loss 0.571903 | validation accuracy 91.6833%
+Epoch 02/25 | training loss 0.253531 | validation accuracy 93.4000%
+Epoch 03/25 | training loss 0.200626 | validation accuracy 94.3667%
+Epoch 04/25 | training loss 0.167430 | validation accuracy 94.9167%
+Epoch 05/25 | training loss 0.144506 | validation accuracy 95.2833%
+Epoch 06/25 | training loss 0.127230 | validation accuracy 95.8000%
+Epoch 07/25 | training loss 0.113367 | validation accuracy 95.9833%
+Epoch 08/25 | training loss 0.101950 | validation accuracy 96.0333%
+Epoch 09/25 | training loss 0.092241 | validation accuracy 96.1167%
+Epoch 10/25 | training loss 0.083910 | validation accuracy 96.2833%
+Epoch 11/25 | training loss 0.076737 | validation accuracy 96.2167%
+Epoch 12/25 | training loss 0.070458 | validation accuracy 96.3167%
+Epoch 13/25 | training loss 0.064912 | validation accuracy 96.3833%
+Epoch 14/25 | training loss 0.059997 | validation accuracy 96.4000%
+Epoch 15/25 | training loss 0.055594 | validation accuracy 96.5167%
+Epoch 16/25 | training loss 0.051550 | validation accuracy 96.5833%
+Epoch 17/25 | training loss 0.047889 | validation accuracy 96.6667%
+Epoch 18/25 | training loss 0.044539 | validation accuracy 96.7500%
+Epoch 19/25 | training loss 0.041467 | validation accuracy 96.7500%
+Epoch 20/25 | training loss 0.038656 | validation accuracy 96.7833%
+Epoch 21/25 | training loss 0.036019 | validation accuracy 96.8833%
+Epoch 22/25 | training loss 0.033649 | validation accuracy 96.8833%
+Epoch 23/25 | training loss 0.031445 | validation accuracy 96.8833%
+Epoch 24/25 | training loss 0.029397 | validation accuracy 96.9333%
+Epoch 25/25 | training loss 0.027509 | validation accuracy 96.8500%
+Selected epoch 24 | validation accuracy 96.9333% | test accuracy 97.1700% (9717/10000)
+Confusion matrix (true rows; predicted columns):
+[[ 968    0    1    2    0    5    3    1    0    0]
+ [   0 1125    2    1    0    1    2    1    3    0]
+ [   9    5  989    7    1    2    4    7    7    1]
+ [   1    0    1  996    1    3    1    3    2    2]
+ [   0    0    3    2  955    0    4    3    2   13]
+ [   4    1    1   12    1  862    6    1    1    3]
+ [   8    3    1    2    4    5  933    0    2    0]
+ [   0    7    6    6    2    0    0 1002    2    3]
+ [   5    1    2   19    7    8    3    3  923    3]
+ [   3    4    0    8   13    4    0    9    4  964]]
+Exported models/mnist.npz
